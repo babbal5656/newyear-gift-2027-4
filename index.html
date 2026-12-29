@@ -38,9 +38,134 @@ h1{font-size:clamp(26px,7.5vw,38px);line-height:1.15;margin:6px 0;text-shadow:0 
   80%{opacity:1;transform:translateX(-6px) scale(1.05)}
   100%{opacity:1;transform:translateX(0) scale(1) rotate(0deg)}
 }
-/* ਜੁੜਨ ਵੇਲੇ ਚਮਕਣ ਵਾਲੀ ਲਾਈਟ (Light Burst Flash) */
 .merge-flash{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#ffffff 10%,#ffd700 45%,transparent 75%);pointer-events:none;opacity:0;z-index:5}
 .merge-flash.boom{animation:flashBurst .85s ease-out .52s forwards}
 @keyframes flashBurst{
   0%{opacity:0;transform:scale(0.2)}
-  25%{opacity:1;transform:scale(18
+  25%{opacity:1;transform:scale(18);filter:brightness(1.8)}
+  60%{opacity:.85;transform:scale(26)}
+  100%{opacity:0;transform:scale(34)}
+}
+.year-2027.glow-active .y-part{animation:finalGlow 1.5s infinite alternate ease-in-out}
+@keyframes finalGlow{
+  0%{filter:drop-shadow(0 0 12px #ffd70088)}
+  100%{filter:drop-shadow(0 0 28px #fff59d) drop-shadow(0 0 45px #ff9100)}
+}
+
+.lock-stage{margin:10px auto;position:relative;cursor:pointer;display:inline-block}
+.lock-circle{width:124px;height:124px;border-radius:50%;background:radial-gradient(circle,#ffd70033,#ff8c0011 70%);border:2.5px dashed #ffd700aa;display:grid;place-items:center;margin:0 auto;box-shadow:0 0 35px #ffd70044;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 25px #ffd70044}50%{transform:scale(1.07);box-shadow:0 0 45px #ffd70088}}
+.lock-icon{font-size:64px;filter:drop-shadow(0 8px 16px #0008);transition:transform .4s}
+.unlock-btn{border:0;border-radius:999px;padding:15px 32px;font-size:18px;font-weight:900;color:#1f0a36;background:linear-gradient(135deg,#fff3a8,#ffb703);box-shadow:0 8px 28px #ffb70377;cursor:pointer;margin-top:8px;letter-spacing:.02em;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.message{display:none;margin:18px auto 0;padding:18px 14px;border-radius:22px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);font-size:16.5px;line-height:1.7;border:1px solid #ffd70066;box-shadow:0 12px 35px #0006}
+.message.show{display:block;animation:pop .55s cubic-bezier(.17,.89,.32,1.28)}
+.message p{margin:8px 0}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.viral-box{margin-top:18px;padding:14px;border-radius:20px;background:#00000055;border:1.5px solid #25D36688}
+.viral-title{font-size:14px;color:#a7f3d0;font-weight:700;margin-bottom:10px}
+.viral-row{display:flex;gap:8px;justify-content:center}
+.name-input{flex:1;padding:12px 14px;border-radius:999px;border:1.5px solid #ffd700;background:#16082c;color:#fff;font-size:15px;outline:none;min-width:0}
+.wa-btn{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:0;border-radius:999px;font-size:15px;font-weight:800;padding:12px 18px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 20px #25d36666}
+.small{font-size:12px;color:#c4b5fd;margin-top:14px}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+<main class="wrap">
+
+  <!-- 1. ਉੱਪਰਲਾ 320x50 Banner ਐਡ -->
+  <div class="ad-box" id="top-ad">
+    <script>
+      atOptions = {
+        'key' : 'feda68fd234b9ba498894dd9a1d5baf8',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/feda68fd234b9ba498894dd9a1d5baf8"></script>
+  </div>
+
+  <div class="live-badge" id="topBadge">🔒 2026 LOCKED SURPRISE FOR YOU</div>
+
+  <section class="card" id="mainCard">
+    <div class="sender-pill">
+      <span class="sender-name" id="displayName">ਬੱਬਲ ਵੱਲੋਂ</span>
+    </div>
+
+    <h1 id="mainHeading">ਅਲਵਿਦਾ 2026 ✨</h1>
+
+    <!-- 2026 ਤੋਂ 2027 ਜੁੜਨ ਵਾਲਾ ਐਨੀਮੇਸ਼ਨ ਬਾਕਸ -->
+    <div class="year-stage">
+      <div class="year-2026" id="y2026">2026</div>
+      <div class="year-2027" id="y2027">
+        <span class="y-part y-left">20</span>
+        <span class="y-part y-right">27</span>
+      </div>
+      <div class="merge-flash" id="mergeFlash"></div>
+    </div>
+
+    <p id="hintText" style="color:#e9d5ff;margin:4px 0 10px;font-size:15px">ਤਾਲੇ (🔒) 'ਤੇ ਟੱਚ ਕਰਕੇ 2027 ਅਨਲੌਕ ਕਰੋ 👇</p>
+
+    <!-- Royal Golden Lock -->
+    <div class="lock-stage" id="lockStage">
+      <div class="lock-circle" id="lockCircle">
+        <span class="lock-icon" id="lockIcon">🔒</span>
+      </div>
+    </div><br>
+
+    <button class="unlock-btn" id="openBtn">🔓 ਤਾਲਾ ਖੋਲ੍ਹੋ (Unlock)</button>
+
+    <!-- ਅਨਲੌਕ ਹੋਣ ਤੋਂ ਬਾਅਦ ਖੁੱਲ੍ਹਣ ਵਾਲਾ ਸੰਦੇਸ਼ -->
+    <div id="message" class="message">
+      <p style="font-size:18px;font-weight:800;color:#ffe08c">🎊🌹 ਨਵਾਂ ਸਾਲ 2027 ਮੁਬਾਰਕ ਹੋਵੇ ਜੀ 🌹🎊</p>
+      <p>🎵 ਚੜ੍ਹਦਾ ਸਾਲ ਖੁਸ਼ੀਆਂ ਲੈ ਕੇ ਆਵੇ, ਹਰ ਵਿਹੜੇ ਵਿੱਚ ਰੌਣਕ ਲਾਵੇ।</p>
+      <p>ਹੱਸਦੇ ਰਹਿਣ ਸਾਰੇ ਪਰਿਵਾਰ, ਰੱਬ ਪੂਰੇ ਕਰੇ ਸਭ ਦੇ ਅਰਮਾਨ।</p>
+      <p>ਨਾ ਕੋਈ ਦੁੱਖ, ਨਾ ਕੋਈ ਗ਼ਮ ਹੋਵੇ, ਹਰ ਦਿਲ ਵਿੱਚ ਖੁਸ਼ੀਆਂ ਦਾ ਮੌਸਮ ਹੋਵੇ।</p>
+      <p>ਧਨ-ਦੌਲਤ ਨਾਲ ਭਰੇ ਖ਼ਜ਼ਾਨੇ, ਪੂਰੇ ਹੋਣ ਸਭ ਦੇ ਸੁਪਨੇ ਪੁਰਾਣੇ।</p>
+      <p>ਜਿਹੜੇ ਰੁੱਸੇ ਨੇ ਉਹ ਮੰਨ ਜਾਣ, ਵਿੱਛੜੇ ਆਪਣੇ ਮੁੜ ਮਿਲ ਜਾਣ।</p>
+      <p>ਹਰ ਕਦਮ ਤੇ ਕਾਮਯਾਬੀ ਮਿਲੇ, ਹਰ ਚਿਹਰੇ ਤੇ ਮੁਸਕਾਨ ਖਿੜੇ।</p>
+      <p>🙏 ਵਾਹਿਗੁਰੂ ਜੀ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਅਰਦਾਸ, ਸਭ ਦੇ ਸਿਰ ਤੇ ਰਹੇ ਮਿਹਰ ਦਾ ਹੱਥ ਖ਼ਾਸ।</p>
+      <p>✨ 2027 ਦਾ ਹਰ ਦਿਨ ਖੁਸ਼ੀਆਂ ਭਰਿਆ ਹੋਵੇ, ਤੁਹਾਡਾ ਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦਾ ਹਰ ਸੁਪਨਾ ਪੂਰਾ ਹੋਵੇ। ✨</p>
+      <p style="font-size:18px;font-weight:800;color:#ffe08c">❤️ ਨਵੇਂ ਸਾਲ ਦੀਆਂ ਬਹੁਤ-ਬਹੁਤ ਮੁਬਾਰਕਾਂ ਜੀ! ❤️</p>
+      <p style="color:#ffd700;font-size:19px;font-weight:900;margin-top:10px">— <span id="msgSender">ਬੱਬਲ</span> ਵੱਲੋਂ</p>
+    </div>
+
+    <!-- ਵਾਇਰਲ ਸ਼ੇਅਰ ਬਾਕਸ -->
+    <div class="viral-box">
+      <div class="viral-title">👇 ਹੁਣ ਆਪਣਾ ਨਾਮ ਲਿਖ ਕੇ ਦੋਸਤਾਂ ਨੂੰ WhatsApp 'ਤੇ ਭੇਜੋ</div>
+      <div class="viral-row">
+        <input type="text" id="nameInput" class="name-input" placeholder="ਇੱਥੇ ਆਪਣਾ ਨਾਮ ਲਿਖੋ..." maxlength="25">
+        <button class="wa-btn" id="shareBtn">📲 ਭੇਜੋ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ਕਾਰਡ ਦੇ ਹੇਠਾਂ ਤੁਹਾਡਾ 160x300 Banner ਐਡ -->
+  <div class="ad-box" id="mid-ad">
+    <iframe width="160" height="300" frameborder="0" scrolling="no" style="border:0;overflow:hidden" srcdoc='<!doctype html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent"><script>atOptions={"key":"3af3eefe71d150199e723c8f6c0ab1e0","format":"iframe","height":300,"width":160,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/3af3eefe71d150199e723c8f6c0ab1e0"><\/script></body></html>'></iframe>
+  </div>
+
+  <!-- 3. ਹੇਠਲਾ Native Banner ਐਡ -->
+  <div class="ad-box" id="native-ad">
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/55849d0f8ee1aeff7ca14013f563499e"></script>
+    <div id="container-55849d0f8ee1aeff7ca14013f563499e"></div>
+  </div>
+
+  <!-- 4. ਸਭ ਤੋਂ ਹੇਠਲਾ 300x250 ਵੱਡਾ Banner ਐਡ -->
+  <div class="ad-box" id="bottom-ad">
+    <iframe width="300" height="250" frameborder="0" scrolling="no" style="border:0;overflow:hidden" srcdoc='<!doctype html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent"><script>atOptions={"key":"8f9d5cfba321208220409b9c977ce4d3","format":"iframe","height":250,"width":300,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/8f9d5cfba321208220409b9c977ce4d3"><\/script></body></html>'></iframe>
+  </div>
+
+  <p class="small">ਇਹ ਇੱਕ ਮੁਫ਼ਤ New Year 2027 greeting page ਹੈ।</p>
+</main>
+
+<script>
+const params = new URLSearchParams(location.search);
+let currentName = params.get('n') ? params.get('n').trim() : 'ਬੱਬਲ';
+
+const displayName = document.getElementById('displayName');
+const msgSender = document.get
